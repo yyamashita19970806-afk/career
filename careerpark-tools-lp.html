@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>就活ツールおすすめ比較2026｜適職診断・自己PR・志望動機を無料で</title>
+<meta name="description" content="「何から始めればいい？」が3秒で解決。適職診断・AI自己PR・AI志望動機の3ツールを悩み別に徹底比較。無料で使える就活支援ツール案内サイト。">
+<meta name="keywords" content="適職診断 おすすめ,自己PR 作成ツール,志望動機 作成ツール 無料,就活 ツール おすすめ,自己分析 無料">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root{
+  --ink:#0D0D0D;--ink-s:#1A1A1A;--surf:#F5F4F0;--white:#fff;
+  --lime:#C8FF57;--lime-dk:#6E9E1F;
+  --blue:#1649FF;--blue-s:#EEF2FF;
+  --grn:#00A878;--grn-s:#E6FAF5;
+  --cor:#FF5C3A;--cor-s:#FFF0ED;
+  --mut:#6B6B6B;--bdr:#E2E2DC;
+  --fd:'Syne',sans-serif;--fu:'Plus Jakarta Sans',sans-serif;--fb:'Noto Sans JP',sans-serif;
+  --rlg:20px;--rxl:28px;--rfl:999px;
+  --ez:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--white);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}ul{list-style:none}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* ── HEADER ── */
+.hdr{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.hdr-logo{font-family:var(--fd);font-size:15px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.hdr-pip{width:20px;height:20px;background:var(--lime);border-radius:5px;display:grid;place-items:center;font-size:11px}
+.hdr-nav{display:flex;align-items:center;gap:4px}
+.hdr-nav a{font-family:var(--fu);font-size:13px;font-weight:600;color:var(--mut);padding:6px 11px;border-radius:var(--rfl);transition:all .15s}
+.hdr-nav a:hover{color:var(--ink);background:var(--surf)}
+.hdr-nav .ncta{background:var(--ink);color:#fff!important;padding:8px 16px}
+.hdr-nav .ncta:hover{opacity:.8}
+@media(max-width:520px){.hdr-nav a:not(.ncta){display:none}}
+
+/* ── HERO ── */
+.hero{background:var(--ink);min-height:calc(100svh - 56px);display:flex;align-items:center;padding:60px 20px 72px;position:relative;overflow:hidden}
+/* grid bg */
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+/* glow */
+.hero::after{content:'';position:absolute;top:-20%;right:-12%;width:540px;height:540px;background:radial-gradient(circle,rgba(200,255,87,.18) 0%,transparent 65%);pointer-events:none;animation:glow 9s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:translate(0,0)}50%{transform:translate(-16px,26px)}}
+.hero-in{max-width:700px;margin:0 auto;width:100%;position:relative;z-index:1}
+
+/* kicker */
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.14);border-radius:var(--rfl);padding:6px 14px 6px 10px;margin-bottom:28px}
+.kdot{width:8px;height:8px;background:var(--lime);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.ktxt{font-family:var(--fu);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+
+/* headline */
+.hero-hl{font-family:var(--fd);font-size:clamp(48px,12vw,90px);font-weight:800;line-height:.93;letter-spacing:-.03em;color:var(--white)}
+.hero-hl .acc{color:var(--lime);display:block}
+.hero-hl .str{-webkit-text-stroke:1.5px rgba(255,255,255,.55);color:transparent;display:block}
+.hero-sub{margin-top:24px;font-family:var(--fu);font-size:clamp(14px,3vw,17px);color:rgba(255,255,255,.45);line-height:1.8;max-width:440px}
+.hero-sub strong{color:rgba(255,255,255,.8);font-weight:700}
+
+/* ── HERO TOOL LINKS ── */
+.hero-tools{margin-top:44px;display:flex;flex-direction:column;gap:10px}
+.htool{display:flex;align-items:center;gap:0;border:1px solid rgba(255,255,255,.1);border-radius:var(--rlg);overflow:hidden;background:rgba(255,255,255,.04);text-decoration:none;transition:all .25s var(--ez);position:relative}
+.htool::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(200,255,87,.07),transparent);opacity:0;transition:opacity .25s}
+.htool:hover{border-color:rgba(200,255,87,.4);transform:translateX(5px)}
+.htool:hover::before{opacity:1}
+/* color bar left */
+.htool-bar{width:4px;flex-shrink:0;align-self:stretch}
+.htool.t1 .htool-bar{background:var(--blue)}
+.htool.t2 .htool-bar{background:var(--grn)}
+.htool.t3 .htool-bar{background:var(--cor)}
+.htool-body{display:flex;align-items:center;gap:14px;padding:14px 18px;flex:1}
+.htool-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.htool.t1 .htool-icon{background:rgba(22,73,255,.25)}
+.htool.t2 .htool-icon{background:rgba(0,168,120,.25)}
+.htool.t3 .htool-icon{background:rgba(255,92,58,.25)}
+.htool-lbl{flex:1}
+.htool-name{font-family:var(--fu);font-size:15px;font-weight:700;color:var(--white);margin-bottom:2px}
+.htool-desc{font-family:var(--fu);font-size:12px;color:rgba(255,255,255,.38)}
+.htool-badge{font-family:var(--fu);font-size:10px;font-weight:700;padding:3px 10px;border-radius:var(--rfl);letter-spacing:.04em}
+.htool.t1 .htool-badge{background:rgba(22,73,255,.3);color:#91ADFF}
+.htool.t2 .htool-badge{background:rgba(0,168,120,.3);color:#5EDCB4}
+.htool.t3 .htool-badge{background:rgba(255,92,58,.3);color:#FFB4A2}
+.htool-arr{font-size:18px;color:rgba(255,255,255,.2);padding-right:16px;transition:all .2s}
+.htool:hover .htool-arr{color:var(--lime);transform:translateX(3px)}
+
+.hero-scroll{display:flex;align-items:center;gap:10px;margin-top:44px;font-family:var(--fu);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.25)}
+.sline{width:36px;height:1px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}
+.sline::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--lime);animation:sl 2s ease-in-out infinite}
+@keyframes sl{0%{left:-100%}100%{left:100%}}
+
+/* ── SECTION BASE ── */
+.sec{padding:80px 0}
+.eyebrow{font-family:var(--fu);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+.eyebrow::before{content:'── ';color:var(--lime-dk)}
+.stitle{font-family:var(--fd);font-size:clamp(26px,6vw,46px);font-weight:800;line-height:1.1;letter-spacing:-.025em;color:var(--ink)}
+.stitle .em{color:var(--blue)}
+
+/* ── PROBLEM ── */
+.prob-sec{background:var(--surf)}
+/* 2-col icon grid — no body text */
+.prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}
+@media(max-width:640px){.prob-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.prob-grid{grid-template-columns:1fr}}
+.prob-card{background:var(--white);border:1px solid var(--bdr);border-radius:var(--rlg);padding:22px 16px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;transition:box-shadow .2s,transform .2s}
+.prob-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.07);transform:translateY(-3px)}
+.prob-emoji{font-size:34px;line-height:1}
+.prob-label{font-family:var(--fu);font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
+
+.prob-strip{margin-top:32px;background:var(--ink);border-radius:var(--rxl);padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.prob-strip-txt{font-family:var(--fu);font-size:clamp(15px,3.5vw,19px);font-weight:700;color:var(--white);line-height:1.45}
+.prob-strip-txt .lime{color:var(--lime)}
+.prob-strip-btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--ink);font-family:var(--fu);font-size:15px;font-weight:800;padding:13px 22px;border-radius:var(--rfl);white-space:nowrap;transition:all .2s var(--ez)}
+.prob-strip-btn:hover{transform:scale(1.03);box-shadow:0 0 0 4px rgba(200,255,87,.25)}
+
+/* ── TOOL CARDS ── */
+.tools-sec{padding:80px 0;background:var(--white)}
+.tcards{display:flex;flex-direction:column;gap:2px;margin-top:44px;border:1px solid var(--bdr);border-radius:var(--rxl);overflow:hidden}
+.tc{background:var(--white);border-bottom:1px solid var(--bdr)}
+.tc:last-child{border-bottom:none}
+.tc-hdr{display:flex;align-items:center;cursor:pointer;user-select:none}
+.tc-num{font-family:var(--fd);font-size:13px;font-weight:800;width:54px;text-align:center;flex-shrink:0;padding:26px 0;border-right:1px solid var(--bdr);color:var(--mut);letter-spacing:.05em;transition:color .2s}
+.tc-meta{flex:1;padding:22px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.tc-left{flex:1}
+.tc-tag{font-family:var(--fu);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.tc.c1 .tc-tag{color:var(--blue)}.tc.c2 .tc-tag{color:var(--grn)}.tc.c3 .tc-tag{color:var(--cor)}
+.tc-name{font-family:var(--fu);font-size:clamp(16px,3.5vw,20px);font-weight:800;color:var(--ink);line-height:1.25}
+.tc-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-family:var(--fu);font-size:11px;font-weight:600;padding:3px 10px;border-radius:var(--rfl);border:1px solid}
+.tc.c1 .chip{color:var(--blue);background:var(--blue-s);border-color:rgba(22,73,255,.2)}
+.tc.c2 .chip{color:var(--grn);background:var(--grn-s);border-color:rgba(0,168,120,.2)}
+.tc.c3 .chip{color:var(--cor);background:var(--cor-s);border-color:rgba(255,92,58,.2)}
+.tc-tog{width:34px;height:34px;border-radius:var(--rfl);border:1px solid var(--bdr);display:grid;place-items:center;font-size:19px;color:var(--mut);flex-shrink:0;transition:all .25s var(--ez);background:var(--white)}
+.tc.open{background:var(--surf)}
+.tc.c1.open .tc-num{color:var(--blue)}.tc.c2.open .tc-num{color:var(--grn)}.tc.c3.open .tc-num{color:var(--cor)}
+.tc.open .tc-tog{background:var(--ink);border-color:var(--ink);color:#fff;transform:rotate(45deg)}
+.tc-body{max-height:0;overflow:hidden;transition:max-height .45s var(--ez)}
+.tc.open .tc-body{max-height:1000px}
+.tc-bi{padding:0 20px 26px 74px;display:flex;flex-direction:column;gap:20px}
+@media(max-width:500px){.tc-bi{padding:0 16px 22px 16px}.tc-num{width:44px;font-size:11px}}
+
+/* TOOL BODY — visual flow instead of text blocks */
+.tc-flow{display:flex;flex-direction:column;gap:10px}
+.tc-step{display:flex;align-items:center;gap:12px;background:var(--surf);border-radius:12px;padding:12px 14px}
+.tc-step-ico{font-size:22px;flex-shrink:0;width:36px;text-align:center}
+.tc-step-txt{font-family:var(--fu);font-size:14px;font-weight:600;color:var(--ink);line-height:1.4}
+.tc-step-txt small{display:block;font-size:12px;font-weight:400;color:var(--mut);margin-top:2px}
+
+/* merit pills row */
+.tc-merits{display:flex;flex-wrap:wrap;gap:8px}
+.merit{display:inline-flex;align-items:center;gap:6px;font-family:var(--fu);font-size:13px;font-weight:600;padding:8px 14px;border-radius:var(--rfl);border:1px solid}
+.tc.c1 .merit{background:var(--blue-s);border-color:rgba(22,73,255,.2);color:var(--blue)}
+.tc.c2 .merit{background:var(--grn-s);border-color:rgba(0,168,120,.2);color:var(--grn)}
+.tc.c3 .merit{background:var(--cor-s);border-color:rgba(255,92,58,.2);color:var(--cor)}
+.merit-ico{font-size:15px}
+
+.tc-notice{display:flex;align-items:flex-start;gap:8px;background:#FFFBEB;border:1px solid #F5D85A;border-radius:12px;padding:11px 14px;font-family:var(--fu);font-size:12px;color:#7A5F00;line-height:1.65}
+.tc-cta{display:flex;flex-direction:column;gap:10px}
+.tc-btn-p{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:var(--rfl);font-family:var(--fu);font-size:16px;font-weight:800;color:#fff;transition:all .25s var(--ez);text-decoration:none}
+.tc.c1 .tc-btn-p{background:var(--blue)}.tc.c2 .tc-btn-p{background:var(--grn)}.tc.c3 .tc-btn-p{background:var(--cor)}
+.tc-btn-p:hover{transform:scale(1.02);filter:brightness(1.1)}
+.tc-btn-s{display:flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:var(--rfl);font-family:var(--fu);font-size:13px;font-weight:600;color:var(--mut);border:1px solid var(--bdr);text-decoration:none;transition:all .2s}
+.tc-btn-s:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ── MID CTA ── */
+.mid{background:var(--ink);padding:56px 20px}
+.mid-in{max-width:680px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
+.mid-hl{font-family:var(--fd);font-size:clamp(24px,6vw,42px);font-weight:800;color:var(--white);line-height:1.15;letter-spacing:-.025em}
+.mid-hl .lime{color:var(--lime)}
+.mid-btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:400px}
+.mbtn{display:flex;align-items:center;gap:14px;padding:15px 20px;border-radius:var(--rlg);font-family:var(--fu);font-size:15px;font-weight:700;text-decoration:none;transition:all .22s var(--ez);color:#fff}
+.mbtn:hover{transform:translateY(-3px)}
+.mbtn.b1{background:var(--blue)}.mbtn.b1:hover{box-shadow:0 8px 28px rgba(22,73,255,.4)}
+.mbtn.b2{background:var(--grn)}.mbtn.b2:hover{box-shadow:0 8px 28px rgba(0,168,120,.35)}
+.mbtn.b3{background:var(--cor)}.mbtn.b3:hover{box-shadow:0 8px 28px rgba(255,92,58,.35)}
+.mbtn-ico{font-size:20px;flex-shrink:0}
+.mbtn-txt{flex:1;text-align:left;line-height:1.3}
+.mbtn-txt small{display:block;font-size:11px;font-weight:400;opacity:.65;margin-top:1px}
+.mbtn-arr{font-size:16px;opacity:.5}
+
+/* ── COMPARE ── */
+.cmp-sec{background:var(--surf);padding:80px 0}
+
+/* visual card grid instead of dense table on mobile */
+.cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+@media(max-width:680px){.cmp-grid{grid-template-columns:1fr;gap:12px}}
+
+.cmp-card{background:var(--white);border-radius:var(--rxl);border:1px solid var(--bdr);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.cmp-card:hover{box-shadow:0 12px 36px rgba(0,0,0,.08);transform:translateY(-4px)}
+.cmp-head{padding:22px 20px 18px;border-bottom:1px solid var(--bdr)}
+.cmp-card.c1 .cmp-head{background:linear-gradient(135deg,var(--blue-s),#E0E8FF)}
+.cmp-card.c2 .cmp-head{background:linear-gradient(135deg,var(--grn-s),#C8F5EC)}
+.cmp-card.c3 .cmp-head{background:linear-gradient(135deg,var(--cor-s),#FFE0D5)}
+.cmp-icon{font-size:32px;margin-bottom:8px;line-height:1}
+.cmp-title{font-family:var(--fu);font-size:17px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.cmp-subtitle{font-family:var(--fu);font-size:12px;color:var(--mut)}
+
+/* spec rows — icon + label only */
+.cmp-specs{padding:16px 20px;display:flex;flex-direction:column;gap:0}
+.cmp-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bdr)}
+.cmp-row:last-child{border-bottom:none}
+.cmp-row-ico{font-size:16px;width:24px;text-align:center;flex-shrink:0}
+.cmp-row-key{font-family:var(--fu);font-size:12px;font-weight:700;color:var(--ink);width:60px;flex-shrink:0}
+.cmp-row-val{font-family:var(--fu);font-size:13px;color:var(--mut);flex:1;line-height:1.4}
+.cmp-row-val.yes{font-weight:700}
+.cmp-card.c1 .cmp-row-val.yes{color:var(--blue)}
+.cmp-card.c2 .cmp-row-val.yes{color:var(--grn)}
+.cmp-card.c3 .cmp-row-val.yes{color:var(--cor)}
+.cmp-foot{padding:16px 20px}
+.cmp-btn{display:block;text-align:center;padding:14px;border-radius:var(--rfl);font-family:var(--fu);font-size:15px;font-weight:800;color:#fff;transition:all .2s}
+.cmp-card.c1 .cmp-btn{background:var(--blue)}.cmp-card.c2 .cmp-btn{background:var(--grn)}.cmp-card.c3 .cmp-btn{background:var(--cor)}
+.cmp-btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+
+/* ── WHY ── visual icon-number cards */
+.why-sec{padding:80px 0;background:var(--white)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+@media(max-width:680px){.why-grid{grid-template-columns:1fr;gap:10px}}
+.why-card{border:1px solid var(--bdr);border-radius:var(--rxl);padding:26px 22px;transition:box-shadow .2s,transform .2s}
+.why-card:hover{box-shadow:0 12px 36px rgba(0,0,0,.07);transform:translateY(-4px)}
+.why-num{font-family:var(--fd);font-size:44px;font-weight:800;color:var(--lime);line-height:1;letter-spacing:-.03em;margin-bottom:10px}
+.why-ico{font-size:28px;margin-bottom:6px}
+.why-title{font-family:var(--fu);font-size:15px;font-weight:800;color:var(--ink);line-height:1.3;margin-bottom:6px}
+.why-desc{font-family:var(--fu);font-size:13px;color:var(--mut);line-height:1.7}
+
+/* ── HOW TO ── visual steps */
+.how-sec{background:var(--ink);padding:80px 0}
+.how-sec .eyebrow{color:rgba(255,255,255,.3)}
+.how-sec .eyebrow::before{color:var(--lime)}
+.how-sec .stitle{color:var(--white)}
+.how-steps{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid rgba(255,255,255,.08);border-radius:var(--rxl);overflow:hidden}
+@media(max-width:680px){.how-steps{grid-template-columns:1fr}}
+.hstep{padding:28px 24px;border-right:1px solid rgba(255,255,255,.08);position:relative;transition:background .2s}
+.hstep:last-child{border-right:none}
+@media(max-width:680px){.hstep{border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}.hstep:last-child{border-bottom:none}}
+.hstep:hover{background:rgba(255,255,255,.03)}
+/* connector arrow between steps (desktop only) */
+.hstep::after{content:'›';position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.15);font-size:20px;z-index:1}
+.hstep:last-child::after{display:none}
+@media(max-width:680px){.hstep::after{display:none}}
+.hstep-num{font-family:var(--fd);font-size:11px;font-weight:800;color:var(--lime);letter-spacing:.1em;margin-bottom:12px}
+.hstep-ico{font-size:32px;margin-bottom:12px;line-height:1}
+.hstep-title{font-family:var(--fu);font-size:14px;font-weight:800;color:var(--white);margin-bottom:6px;line-height:1.35}
+.hstep-time{display:inline-block;font-family:var(--fu);font-size:11px;font-weight:700;color:var(--lime);background:rgba(200,255,87,.1);border-radius:var(--rfl);padding:3px 10px;margin-top:8px}
+
+/* ── VOICE ── */
+.voice-sec{background:var(--surf);padding:80px 0}
+.vcards{display:flex;flex-direction:column;gap:12px;margin-top:44px}
+.vc{background:var(--white);border:1px solid var(--bdr);border-radius:var(--rxl);padding:22px 22px 18px;position:relative;overflow:hidden}
+.vc.c1::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.vc.c2::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grn)}
+.vc.c3::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cor)}
+.vc-qt{position:absolute;top:8px;right:16px;font-family:var(--fd);font-size:80px;line-height:1;color:var(--bdr);pointer-events:none}
+.vc-txt{font-family:var(--fu);font-size:14px;color:var(--ink-s);line-height:1.85;margin-bottom:12px;position:relative;z-index:1}
+.vc-meta{display:flex;align-items:center;gap:8px;font-family:var(--fu);font-size:12px;font-weight:700;color:var(--mut)}
+.vc-tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:var(--rfl)}
+.vc.c1 .vc-tag{background:var(--blue-s);color:var(--blue)}
+.vc.c2 .vc-tag{background:var(--grn-s);color:var(--grn)}
+.vc.c3 .vc-tag{background:var(--cor-s);color:var(--cor)}
+
+/* ── FAQ ── */
+.faq-sec{background:var(--white);padding:80px 0}
+.faqlist{margin-top:44px;border:1px solid var(--bdr);border-radius:var(--rxl);overflow:hidden}
+.fqi{border-bottom:1px solid var(--bdr);transition:background .15s}
+.fqi:last-child{border-bottom:none}
+.fqi.open{background:var(--surf)}
+.fqq{display:flex;align-items:flex-start;gap:12px;padding:18px 22px;cursor:pointer;user-select:none}
+.fqqtag{font-family:var(--fd);font-size:13px;font-weight:800;color:var(--lime-dk);flex-shrink:0;margin-top:1px}
+.fqqtxt{flex:1;font-family:var(--fu);font-size:15px;font-weight:700;color:var(--ink);line-height:1.45}
+.fqtog{width:28px;height:28px;border-radius:var(--rfl);border:1px solid var(--bdr);display:grid;place-items:center;font-size:18px;color:var(--mut);flex-shrink:0;margin-top:1px;transition:all .25s var(--ez);background:var(--white)}
+.fqi.open .fqtog{background:var(--ink);border-color:var(--ink);color:#fff;transform:rotate(45deg)}
+.fqa{max-height:0;overflow:hidden;transition:max-height .35s var(--ez),padding .35s;padding:0 22px 0 50px;font-family:var(--fu);font-size:14px;color:var(--mut);line-height:1.85}
+.fqi.open .fqa{max-height:300px;padding:0 22px 20px 50px}
+@media(max-width:480px){.fqq{padding:16px 16px}.fqi.open .fqa{padding:0 14px 16px 44px}}
+
+/* ── FINAL CTA ── */
+.final{background:var(--ink);padding:88px 20px;position:relative;overflow:hidden}
+.final::before{content:'';position:absolute;bottom:-30%;left:-10%;width:560px;height:560px;background:radial-gradient(circle,rgba(200,255,87,.09) 0%,transparent 65%);pointer-events:none}
+.final-in{max-width:560px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.final-hl{font-family:var(--fd);font-size:clamp(32px,8vw,60px);font-weight:800;color:var(--white);line-height:1.05;letter-spacing:-.03em;margin-bottom:16px}
+.final-hl .lime{color:var(--lime)}
+.final-sub{font-family:var(--fu);font-size:15px;color:rgba(255,255,255,.4);line-height:1.8;margin-bottom:40px}
+.fbtns{display:flex;flex-direction:column;gap:10px}
+.fbtn{display:flex;align-items:center;justify-content:space-between;padding:17px 22px;border-radius:var(--rlg);font-family:var(--fu);font-size:15px;font-weight:800;color:#fff;text-decoration:none;transition:all .22s var(--ez);border:1px solid transparent}
+.fbtn:hover{transform:scale(1.02);filter:brightness(1.1)}
+.fbtn.b1{background:var(--blue)}.fbtn.b2{background:var(--grn)}.fbtn.b3{background:var(--cor)}
+.fbtn.b4{background:transparent;border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.5)}
+.fbtn.b4:hover{border-color:rgba(255,255,255,.36);color:#fff}
+.fbtn-l{display:flex;align-items:center;gap:12px}
+.fbtn-ico{font-size:20px}
+.fbtn-lbl{line-height:1.3;text-align:left}
+.fbtn-sub{display:block;font-size:11px;font-weight:400;opacity:.6;margin-top:2px}
+.free-badge{font-size:11px;font-weight:700;background:rgba(255,255,255,.18);border-radius:var(--rfl);padding:4px 10px;letter-spacing:.04em}
+
+/* ── FOOTER ── */
+.ftr{background:#070707;padding:40px 20px 28px;border-top:1px solid rgba(255,255,255,.06)}
+.ftr-in{max-width:1040px;margin:0 auto}
+.ftr-logo{font-family:var(--fd);font-size:17px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-.02em}
+.ftr-desc{font-family:var(--fu);font-size:13px;color:rgba(255,255,255,.28);line-height:1.8;max-width:480px;margin-bottom:20px}
+.ftr-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:22px}
+.ftr-links a{font-family:var(--fu);font-size:13px;color:rgba(255,255,255,.32);transition:color .15s}
+.ftr-links a:hover{color:rgba(255,255,255,.78)}
+.ftr-copy{font-family:var(--fu);font-size:11px;color:rgba(255,255,255,.18);padding-top:18px;border-top:1px solid rgba(255,255,255,.06)}
+
+/* ── REVEAL ANIMATION ── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ez),transform .6s var(--ez)}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-logo">
+    <span class="hdr-pip">✦</span>
+    就活ツールガイド 2026
+  </div>
+  <nav class="hdr-nav">
+    <a href="#tools">ツール</a>
+    <a href="#compare">比較</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://careerpark-agent.jp/materials" target="_blank" rel="noopener" class="ncta">一覧を見る →</a>
+  </nav>
+</header>
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-in">
+    <div class="kicker">
+      <span class="kdot"></span>
+      <span class="ktxt">Free Tools Guide — 2026</span>
+    </div>
+
+    <h1 class="hero-hl">
+      <span>就活、</span>
+      <span class="acc">どこから</span>
+      <span class="str">始める？</span>
+    </h1>
+
+    <p class="hero-sub">
+      自己PR・志望動機・適職探し——<br>
+      <strong>悩みに合ったツールを選べば、今日から動き出せる。</strong>
+    </p>
+
+    <div class="hero-tools">
+      <a class="htool t1" href="https://careerpark.jp/tools/self_analysis/new" target="_blank" rel="noopener">
+        <div class="htool-bar"></div>
+        <div class="htool-body">
+          <div class="htool-icon">🧭</div>
+          <div class="htool-lbl">
+            <div class="htool-name">適職診断</div>
+            <div class="htool-desc">向いている仕事・強みを16タイプで判定</div>
+          </div>
+          <span class="htool-badge">診断系</span>
+        </div>
+        <span class="htool-arr">›</span>
+      </a>
+      <a class="htool t2" href="https://careerpark-agent.jp/materials/self-pr-ai" target="_blank" rel="noopener">
+        <div class="htool-bar"></div>
+        <div class="htool-body">
+          <div class="htool-icon">✍️</div>
+          <div class="htool-lbl">
+            <div class="htool-name">AI 自己PR作成</div>
+            <div class="htool-desc">7問に答えるだけで自己PRを自動生成</div>
+          </div>
+          <span class="htool-badge">AI生成</span>
+        </div>
+        <span class="htool-arr">›</span>
+      </a>
+      <a class="htool t3" href="https://careerpark-agent.jp/lp/1688" target="_blank" rel="noopener">
+        <div class="htool-bar"></div>
+        <div class="htool-body">
+          <div class="htool-icon">🎯</div>
+          <div class="htool-lbl">
+            <div class="htool-name">AI 志望動機作成</div>
+            <div class="htool-desc">5問で業界・職種別の志望動機が完成</div>
+          </div>
+          <span class="htool-badge">AI生成</span>
+        </div>
+        <span class="htool-arr">›</span>
+      </a>
+    </div>
+
+    <div class="hero-scroll">
+      <span class="sline"></span>
+      <span>scroll to explore</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     PROBLEM — icon grid, minimal text
+════════════════════════════════ -->
+<section class="sec prob-sec" id="problem">
+  <div class="wrap">
+    <div class="eyebrow">Problem</div>
+    <h2 class="stitle">その「詰まる瞬間」<br><span class="em">あるある、だよね。</span></h2>
+
+    <div class="prob-grid">
+      <div class="prob-card rv">
+        <div class="prob-emoji">🤷</div>
+        <div class="prob-label">向いてる仕事<br>がわからない</div>
+      </div>
+      <div class="prob-card rv">
+        <div class="prob-emoji">✏️</div>
+        <div class="prob-label">自己PRが<br>白紙のまま</div>
+      </div>
+      <div class="prob-card rv">
+        <div class="prob-emoji">💭</div>
+        <div class="prob-label">志望動機が<br>まとまらない</div>
+      </div>
+      <div class="prob-card rv">
+        <div class="prob-emoji">⏱</div>
+        <div class="prob-label">ES締め切りが<br>目の前</div>
+      </div>
+      <div class="prob-card rv">
+        <div class="prob-emoji">😵</div>
+        <div class="prob-label">何から始めれば<br>いいか不明</div>
+      </div>
+      <div class="prob-card rv">
+        <div class="prob-emoji">📝</div>
+        <div class="prob-label">文章を書くのが<br>苦手</div>
+      </div>
+    </div>
+
+    <div class="prob-strip">
+      <div class="prob-strip-txt">その悩み、<span class="lime">3つのツール</span>で全部解決できる。</div>
+      <a href="#tools" class="prob-strip-btn">どれか確認する →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     TOOL CARDS
+════════════════════════════════ -->
+<section class="tools-sec" id="tools">
+  <div class="wrap">
+    <div class="eyebrow">Tools</div>
+    <h2 class="stitle">あなたの悩みに<br>合うのはどれ？</h2>
+
+    <div class="tcards">
+
+      <!-- 01 適職診断 -->
+      <div class="tc c1 open" id="tc1">
+        <div class="tc-hdr" onclick="toggleTC('tc1')">
+          <div class="tc-num">01</div>
+          <div class="tc-meta">
+            <div class="tc-left">
+              <div class="tc-tag">向いてる仕事がわからない</div>
+              <div class="tc-name">適職診断</div>
+              <div class="tc-chips">
+                <span class="chip">🔍 診断形式</span>
+                <span class="chip">16タイプ</span>
+                <span class="chip">🆓 無料</span>
+              </div>
+            </div>
+            <div class="tc-tog">+</div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <div class="tc-bi">
+            <!-- HOW IT WORKS — visual steps -->
+            <div class="tc-flow">
+              <div class="tc-step">
+                <div class="tc-step-ico">❓</div>
+                <div class="tc-step-txt">選択式の設問に答える<small>難しい入力なし、選ぶだけでOK</small></div>
+              </div>
+              <div class="tc-step">
+                <div class="tc-step-ico">🧬</div>
+                <div class="tc-step-txt">16タイプで性格・強みを判定<small>自分では気づかなかった強みが見える</small></div>
+              </div>
+              <div class="tc-step">
+                <div class="tc-step-ico">🗺️</div>
+                <div class="tc-step-txt">向いている職種・業界がわかる<small>自己PRや面接対策のネタとしても使える</small></div>
+              </div>
+            </div>
+            <!-- MERIT PILLS -->
+            <div class="tc-merits">
+              <span class="merit"><span class="merit-ico">⚡</span>その場で結果が出る</span>
+              <span class="merit"><span class="merit-ico">📱</span>スマホ完結</span>
+              <span class="merit"><span class="merit-ico">🔄</span>何度でも使える</span>
+            </div>
+            <div class="tc-cta">
+              <a href="https://careerpark.jp/tools/self_analysis/new" target="_blank" rel="noopener" class="tc-btn-p" target="_blank" rel="noopener">いますぐ適職診断を受ける →</a>
+              <a href="https://careerpark.jp/tools/self_analysis" target="_blank" rel="noopener" class="tc-btn-s" target="_blank" rel="noopener">ツールの詳細を見る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 自己PR -->
+      <div class="tc c2" id="tc2">
+        <div class="tc-hdr" onclick="toggleTC('tc2')">
+          <div class="tc-num">02</div>
+          <div class="tc-meta">
+            <div class="tc-left">
+              <div class="tc-tag">自己PRが書けない</div>
+              <div class="tc-name">AI 自己PR作成ツール</div>
+              <div class="tc-chips">
+                <span class="chip">🤖 AI自動生成</span>
+                <span class="chip">7問</span>
+                <span class="chip">🆓 無料</span>
+              </div>
+            </div>
+            <div class="tc-tog">+</div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <div class="tc-bi">
+            <div class="tc-flow">
+              <div class="tc-step">
+                <div class="tc-step-ico">💬</div>
+                <div class="tc-step-txt">7問のチャット形式で回答<small>強みが思いつかなくてもAIが引き出してくれる</small></div>
+              </div>
+              <div class="tc-step">
+                <div class="tc-step-ico">🤖</div>
+                <div class="tc-step-txt">AIが2パターンの自己PRを生成<small>「自分で選ぶ強み」と「AIが特定する強み」の2案</small></div>
+              </div>
+              <div class="tc-step">
+                <div class="tc-step-ico">✏️</div>
+                <div class="tc-step-txt">自分らしくブラッシュアップして完成<small>ESにそのまま貼り付けてOK</small></div>
+              </div>
+            </div>
+            <div class="tc-merits">
+              <span class="merit"><span class="merit-ico">🎓</span>アドバイザー監修</span>
+              <span class="merit"><span class="merit-ico">⚡</span>文章力ゼロでもOK</span>
+              <span class="merit"><span class="merit-ico">📱</span>スマホ完結</span>
+            </div>
+            <div class="tc-notice">
+              <span style="font-size:14px;flex-shrink:0">📩</span>
+              <span>メールアドレス入力後、届いたURLからアクセスして使用します。</span>
+            </div>
+            <div class="tc-cta">
+              <a href="https://careerpark-agent.jp/materials/self-pr-ai" target="_blank" rel="noopener" class="tc-btn-p" target="_blank" rel="noopener">自己PRをAIで作成する →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 志望動機 -->
+      <div class="tc c3" id="tc3">
+        <div class="tc-hdr" onclick="toggleTC('tc3')">
+          <div class="tc-num">03</div>
+          <div class="tc-meta">
+            <div class="tc-left">
+              <div class="tc-tag">志望動機がまとまらない</div>
+              <div class="tc-name">AI 志望動機作成ツール</div>
+              <div class="tc-chips">
+                <span class="chip">🤖 AI自動生成</span>
+                <span class="chip">5問</span>
+                <span class="chip">🆓 無料</span>
+              </div>
+            </div>
+            <div class="tc-tog">+</div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <div class="tc-bi">
+            <div class="tc-flow">
+              <div class="tc-step">
+                <div class="tc-step-ico">🏢</div>
+                <div class="tc-step-txt">業界・職種・会社の情報を入力<small>5問のシンプルな質問に答えるだけ</small></div>
+              </div>
+              <div class="tc-step">
+                <div class="tc-step-ico">🤖</div>
+                <div class="tc-step-txt">業界に合った志望動機を自動生成<small>「なんとなく興味がある」を言語化してくれる</small></div>
+              </div>
+              <div class="tc-step">
+                <div class="tc-step-ico">🔁</div>
+                <div class="tc-step-txt">会社ごとに何度でも作り直せる<small>20社受けても5問答えるだけ</small></div>
+              </div>
+            </div>
+            <div class="tc-merits">
+              <span class="merit"><span class="merit-ico">🏭</span>業界別に最適化</span>
+              <span class="merit"><span class="merit-ico">♾️</span>複数社に使い回せる</span>
+              <span class="merit"><span class="merit-ico">📱</span>スマホ完結</span>
+            </div>
+            <div class="tc-notice">
+              <span style="font-size:14px;flex-shrink:0">📩</span>
+              <span>メールアドレス入力後、届いたURLからアクセスして使用します。</span>
+            </div>
+            <div class="tc-cta">
+              <a href="https://careerpark-agent.jp/lp/1688" target="_blank" rel="noopener" class="tc-btn-p" target="_blank" rel="noopener">志望動機をAIで作成する →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     MID CTA
+════════════════════════════════ -->
+<section class="mid">
+  <div class="mid-in">
+    <h2 class="mid-hl">迷ってる時間が<br><span class="lime">一番もったいない。</span></h2>
+    <div class="mid-btns">
+      <a href="https://careerpark.jp/tools/self_analysis/new" target="_blank" rel="noopener" class="mbtn b1" target="_blank" rel="noopener">
+        <span class="mbtn-ico">🧭</span>
+        <div class="mbtn-txt">適職診断を受ける<small>方向性が決まれば就活は動き出す</small></div>
+        <span class="mbtn-arr">›</span>
+      </a>
+      <a href="https://careerpark-agent.jp/materials/self-pr-ai" target="_blank" rel="noopener" class="mbtn b2" target="_blank" rel="noopener">
+        <span class="mbtn-ico">✍️</span>
+        <div class="mbtn-txt">AI自己PRを作成する<small>7問に答えるだけで文章が完成</small></div>
+        <span class="mbtn-arr">›</span>
+      </a>
+      <a href="https://careerpark-agent.jp/lp/1688" target="_blank" rel="noopener" class="mbtn b3" target="_blank" rel="noopener">
+        <span class="mbtn-ico">🎯</span>
+        <div class="mbtn-txt">AI志望動機を作成する<small>5問で業界別の志望動機が出てくる</small></div>
+        <span class="mbtn-arr">›</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     COMPARE — visual card grid
+════════════════════════════════ -->
+<section class="cmp-sec" id="compare">
+  <div class="wrap">
+    <div class="eyebrow">Compare</div>
+    <h2 class="stitle">3ツール、何が違う？</h2>
+
+    <div class="cmp-grid">
+
+      <!-- 適職診断 -->
+      <div class="cmp-card c1 rv">
+        <div class="cmp-head">
+          <div class="cmp-icon">🧭</div>
+          <div class="cmp-title">適職診断</div>
+          <div class="cmp-subtitle">向いてる仕事・強みを診断</div>
+        </div>
+        <div class="cmp-specs">
+          <div class="cmp-row"><span class="cmp-row-ico">🎯</span><span class="cmp-row-key">目的</span><span class="cmp-row-val">就活の方向性を決める</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">📋</span><span class="cmp-row-key">形式</span><span class="cmp-row-val">選択式診断（16タイプ）</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">🤖</span><span class="cmp-row-key">AI生成</span><span class="cmp-row-val cna" style="color:var(--bdr)">なし</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">🔗</span><span class="cmp-row-key">アクセス</span><span class="cmp-row-val yes">URLから直接使用</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">💰</span><span class="cmp-row-key">料金</span><span class="cmp-row-val yes">無料</span></div>
+        </div>
+        <div class="cmp-foot">
+          <a href="https://careerpark.jp/tools/self_analysis/new" target="_blank" rel="noopener" class="cmp-btn" target="_blank" rel="noopener">診断を始める →</a>
+        </div>
+      </div>
+
+      <!-- 自己PR -->
+      <div class="cmp-card c2 rv">
+        <div class="cmp-head">
+          <div class="cmp-icon">✍️</div>
+          <div class="cmp-title">AI 自己PR作成</div>
+          <div class="cmp-subtitle">自己PR文を自動生成</div>
+        </div>
+        <div class="cmp-specs">
+          <div class="cmp-row"><span class="cmp-row-ico">🎯</span><span class="cmp-row-key">目的</span><span class="cmp-row-val">ES・面接の自己PRを作る</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">📋</span><span class="cmp-row-key">形式</span><span class="cmp-row-val">テキスト入力 / 7問</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">🤖</span><span class="cmp-row-key">AI生成</span><span class="cmp-row-val yes">✓ あり</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">🔗</span><span class="cmp-row-key">アクセス</span><span class="cmp-row-val">メール登録後に使用</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">💰</span><span class="cmp-row-key">料金</span><span class="cmp-row-val yes">無料</span></div>
+        </div>
+        <div class="cmp-foot">
+          <a href="https://careerpark-agent.jp/materials/self-pr-ai" target="_blank" rel="noopener" class="cmp-btn" target="_blank" rel="noopener">作成を始める →</a>
+        </div>
+      </div>
+
+      <!-- 志望動機 -->
+      <div class="cmp-card c3 rv">
+        <div class="cmp-head">
+          <div class="cmp-icon">🎯</div>
+          <div class="cmp-title">AI 志望動機作成</div>
+          <div class="cmp-subtitle">志望動機文を自動生成</div>
+        </div>
+        <div class="cmp-specs">
+          <div class="cmp-row"><span class="cmp-row-ico">🎯</span><span class="cmp-row-key">目的</span><span class="cmp-row-val">志望企業への動機を作る</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">📋</span><span class="cmp-row-key">形式</span><span class="cmp-row-val">テキスト入力 / 5問</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">🤖</span><span class="cmp-row-key">AI生成</span><span class="cmp-row-val yes">✓ あり</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">🔗</span><span class="cmp-row-key">アクセス</span><span class="cmp-row-val">メール登録後に使用</span></div>
+          <div class="cmp-row"><span class="cmp-row-ico">💰</span><span class="cmp-row-key">料金</span><span class="cmp-row-val yes">無料</span></div>
+        </div>
+        <div class="cmp-foot">
+          <a href="https://careerpark-agent.jp/lp/1688" target="_blank" rel="noopener" class="cmp-btn" target="_blank" rel="noopener">作成を始める →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     WHY
+════════════════════════════════ -->
+<section class="sec why-sec">
+  <div class="wrap">
+    <div class="eyebrow">Why these tools</div>
+    <h2 class="stitle">選ばれる理由</h2>
+    <div class="why-grid">
+      <div class="why-card rv">
+        <div class="why-num">01</div>
+        <div class="why-ico">🆓</div>
+        <div class="why-title">全部無料</div>
+        <p class="why-desc">3ツールすべて無料。費用を気にせず使い倒せる。</p>
+      </div>
+      <div class="why-card rv">
+        <div class="why-num">02</div>
+        <div class="why-ico">🤖</div>
+        <div class="why-title">AI生成だから文章力ゼロでもOK</div>
+        <p class="why-desc">質問に答えるだけ。AIが文章を組み立ててくれる。</p>
+      </div>
+      <div class="why-card rv">
+        <div class="why-num">03</div>
+        <div class="why-ico">🎓</div>
+        <div class="why-title">就活のプロが監修</div>
+        <p class="why-desc">採用担当に刺さる構成・言葉選びをアドバイザーが設計。</p>
+      </div>
+      <div class="why-card rv">
+        <div class="why-num">04</div>
+        <div class="why-ico">📱</div>
+        <div class="why-title">スマホで完結</div>
+        <p class="why-desc">通学中でも、カフェでも。PCなしで全部完結する設計。</p>
+      </div>
+      <div class="why-card rv">
+        <div class="why-num">05</div>
+        <div class="why-ico">♾️</div>
+        <div class="why-title">何度でも使い直せる</div>
+        <p class="why-desc">志望企業が変わっても入力し直せばすぐ新しいのが作れる。</p>
+      </div>
+      <div class="why-card rv">
+        <div class="why-num">06</div>
+        <div class="why-ico">⚡</div>
+        <div class="why-title">たたき台の完成度が高い</div>
+        <p class="why-desc">ゼロから書くより格段に早い。あとはアレンジするだけ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     HOW TO — 4 horizontal steps
+════════════════════════════════ -->
+<section class="how-sec">
+  <div class="wrap">
+    <div class="eyebrow">How to use</div>
+    <h2 class="stitle">使い方は4ステップ</h2>
+    <div class="how-steps">
+      <div class="hstep">
+        <div class="hstep-num">STEP 01</div>
+        <div class="hstep-ico">🔍</div>
+        <div class="hstep-title">悩みに合う<br>ツールを選ぶ</div>
+        <div class="hstep-time">約30秒</div>
+      </div>
+      <div class="hstep">
+        <div class="hstep-num">STEP 02</div>
+        <div class="hstep-ico">💬</div>
+        <div class="hstep-title">質問に<br>答える</div>
+        <div class="hstep-time">5〜10分</div>
+      </div>
+      <div class="hstep">
+        <div class="hstep-num">STEP 03</div>
+        <div class="hstep-ico">🤖</div>
+        <div class="hstep-title">AIが結果・<br>文章を生成</div>
+        <div class="hstep-time">数十秒</div>
+      </div>
+      <div class="hstep">
+        <div class="hstep-num">STEP 04</div>
+        <div class="hstep-ico">🚀</div>
+        <div class="hstep-title">アレンジして<br>使う</div>
+        <div class="hstep-time">15〜30分</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     VOICE
+════════════════════════════════ -->
+<section class="sec voice-sec">
+  <div class="wrap">
+    <div class="eyebrow">Voice</div>
+    <h2 class="stitle">使った就活生の声</h2>
+    <div class="vcards">
+      <div class="vc c1 rv">
+        <div class="vc-qt">"</div>
+        <p class="vc-txt">適職診断を受けたら「サポート型・人を巻き込む仕事向き」って出て、人事や広報が急に候補に入ってきた。方向性が決まったら一気に書けるようになった。</p>
+        <div class="vc-meta"><span>大学4年生・文系</span><span class="vc-tag">適職診断</span></div>
+      </div>
+      <div class="vc c2 rv">
+        <div class="vc-qt">"</div>
+        <p class="vc-txt">7問に答えたら「論理的に課題を解決できる人」という強みが出てきて文章になってた。これベースにちょっと手直ししたらES通過した。</p>
+        <div class="vc-meta"><span>大学3年生・理系</span><span class="vc-tag">AI自己PR</span></div>
+      </div>
+      <div class="vc c3 rv">
+        <div class="vc-qt">"</div>
+        <p class="vc-txt">20社近く受けてたから志望動機を全部自分で書くのが無理で。このツールだと5問答えるだけで変えられるから、時短すぎてめちゃくちゃ助かった。</p>
+        <div class="vc-meta"><span>大学4年生・文系</span><span class="vc-tag">AI志望動機</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     FAQ
+════════════════════════════════ -->
+<section class="sec faq-sec" id="faq">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2 class="stitle">よくある質問</h2>
+    <div class="faqlist">
+
+      <div class="fqi"><div class="fqq" onclick="tFaq(this)"><span class="fqqtag">Q.</span><span class="fqqtxt">ツールは本当に無料で使えますか？</span><span class="fqtog">+</span></div><div class="fqa">はい、紹介している3つのツールはすべて無料でご利用いただけます。</div></div>
+
+      <div class="fqi"><div class="fqq" onclick="tFaq(this)"><span class="fqqtag">Q.</span><span class="fqqtxt">どのツールから始めればいいですか？</span><span class="fqtog">+</span></div><div class="fqa">就活の方向性が決まっていない方は「適職診断」から。ESを書き始めたい方は「AI自己PR」または「AI志望動機」から始めると早く進みます。</div></div>
+
+      <div class="fqi"><div class="fqq" onclick="tFaq(this)"><span class="fqqtag">Q.</span><span class="fqqtxt">AI自己PR・志望動機ツールにメール入力が必要なのはなぜですか？</span><span class="fqtog">+</span></div><div class="fqa">メールアドレス入力後、届いたURLからアクセスする形式です。1ステップのみで完了し、入力後すぐに使えます。</div></div>
+
+      <div class="fqi"><div class="fqq" onclick="tFaq(this)"><span class="fqqtag">Q.</span><span class="fqqtxt">AIが生成した文章をそのままESに使っていいですか？</span><span class="fqtog">+</span></div><div class="fqa">AIの生成文章はたたき台として設計されています。自分のエピソードや言葉でアレンジすることをおすすめします。具体的なエピソードや数字を加えると、ぐっと説得力が上がります。</div></div>
+
+      <div class="fqi"><div class="fqq" onclick="tFaq(this)"><span class="fqqtag">Q.</span><span class="fqqtxt">適職診断の結果はどのくらい参考になりますか？</span><span class="fqtog">+</span></div><div class="fqa">100%当てはまる保証はありませんが、「自分では気づかなかった強み」の発見や就活の方向性を考えるヒントとして非常に有用です。</div></div>
+
+      <div class="fqi"><div class="fqq" onclick="tFaq(this)"><span class="fqqtag">Q.</span><span class="fqqtxt">志望動機ツールは複数の企業に使えますか？</span><span class="fqtog">+</span></div><div class="fqa">はい、何度でも使えます。志望する業界・会社・職種に合わせて質問の回答を変えることで、企業ごとに最適なたたき台を作れます。</div></div>
+
+      <div class="fqi"><div class="fqq" onclick="tFaq(this)"><span class="fqqtag">Q.</span><span class="fqqtxt">スマホだけで使えますか？</span><span class="fqtog">+</span></div><div class="fqa">はい、3ツールすべてスマホ対応しています。通学中や隙間時間にも気軽に使えます。</div></div>
+
+      <div class="fqi"><div class="fqq" onclick="tFaq(this)"><span class="fqqtag">Q.</span><span class="fqqtxt">就活を始めたばかりでも使えますか？</span><span class="fqtog">+</span></div><div class="fqa">むしろ就活を始めたばかりの方こそ活用してほしいです。まず「適職診断」で方向性を把握し、自己PR・志望動機ツールへ進むとスムーズです。</div></div>
+
+      <div class="fqi"><div class="fqq" onclick="tFaq(this)"><span class="fqqtag">Q.</span><span class="fqqtxt">自己PRと志望動機ツールは両方使ったほうがいいですか？</span><span class="fqtog">+</span></div><div class="fqa">はい、両方の活用をおすすめします。自己PRは「自分がどんな人か」、志望動機は「なぜこの会社か」を伝えるもので、どちらもESや面接で必ず問われます。セットで使うとESが一気に仕上がります。</div></div>
+
+      <div class="fqi"><div class="fqq" onclick="tFaq(this)"><span class="fqqtag">Q.</span><span class="fqqtxt">他にも就活サポートはありますか？</span><span class="fqtog">+</span></div><div class="fqa">今回の3ツール以外にも、ES添削・面接対策・業界研究など就活に役立つコンテンツが多数揃っています。ツール一覧ページから確認できます。</div></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     FINAL CTA
+════════════════════════════════ -->
+<section class="final">
+  <div class="final-in">
+    <h2 class="final-hl">今日、<br><span class="lime">一歩動こう。</span></h2>
+    <p class="final-sub">止まってる時間は、もったいない。<br>3ツールすべて無料。今すぐ始められます。</p>
+    <div class="fbtns">
+      <a href="https://careerpark.jp/tools/self_analysis/new" target="_blank" rel="noopener" class="fbtn b1" target="_blank" rel="noopener">
+        <div class="fbtn-l"><span class="fbtn-ico">🧭</span><div class="fbtn-lbl">適職診断を受ける<span class="fbtn-sub">向いている仕事・強みを判定</span></div></div>
+        <span class="free-badge">FREE</span>
+      </a>
+      <a href="https://careerpark-agent.jp/materials/self-pr-ai" target="_blank" rel="noopener" class="fbtn b2" target="_blank" rel="noopener">
+        <div class="fbtn-l"><span class="fbtn-ico">✍️</span><div class="fbtn-lbl">AI自己PRを作成する<span class="fbtn-sub">7問に答えるだけで文章が完成</span></div></div>
+        <span class="free-badge">FREE</span>
+      </a>
+      <a href="https://careerpark-agent.jp/lp/1688" target="_blank" rel="noopener" class="fbtn b3" target="_blank" rel="noopener">
+        <div class="fbtn-l"><span class="fbtn-ico">🎯</span><div class="fbtn-lbl">AI志望動機を作成する<span class="fbtn-sub">5問で業界別の志望動機が出てくる</span></div></div>
+        <span class="free-badge">FREE</span>
+      </a>
+      <a href="https://careerpark-agent.jp/materials" target="_blank" rel="noopener" class="fbtn b4" target="_blank" rel="noopener">
+        <div class="fbtn-l"><span class="fbtn-ico">📋</span><div class="fbtn-lbl">すべてのツールを見る<span class="fbtn-sub">就活ツール一覧ページ</span></div></div>
+        <span style="font-size:18px;opacity:.35">›</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ftr">
+  <div class="ftr-in">
+    <div class="ftr-logo">就活ツールガイド 2026</div>
+    <p class="ftr-desc">自己分析・自己PR・志望動機づくりを無料でサポートする就活支援ツールの案内サイトです。</p>
+    <div class="ftr-links">
+      <a href="https://careerpark.jp/tools/self_analysis" target="_blank" rel="noopener">適職診断（案内）</a>
+      <a href="https://careerpark.jp/tools/self_analysis/new" target="_blank" rel="noopener">適職診断（開始）</a>
+      <a href="https://careerpark-agent.jp/materials/self-pr-ai" target="_blank" rel="noopener">AI自己PR作成</a>
+      <a href="https://careerpark-agent.jp/lp/1688" target="_blank" rel="noopener">AI志望動機作成</a>
+      <a href="https://careerpark-agent.jp/materials" target="_blank" rel="noopener">就活ツール一覧</a>
+      <a href="https://careerpark.jp/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>
+    </div>
+    <div class="ftr-copy">© 2026 就活ツールガイド — 掲載ツールの運営・著作権は各サービス提供者に帰属します。</div>
+  </div>
+</footer>
+
+<script>
+/* Tool cards */
+function toggleTC(id){
+  const c=document.getElementById(id),o=c.classList.contains('open');
+  document.querySelectorAll('.tc').forEach(x=>x.classList.remove('open'));
+  if(!o)c.classList.add('open');
+}
+/* FAQ */
+function tFaq(el){
+  const i=el.closest('.fqi'),o=i.classList.contains('open');
+  document.querySelectorAll('.fqi.open').forEach(x=>x.classList.remove('open'));
+  if(!o)i.classList.add('open');
+}
+/* Smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(!t)return;e.preventDefault();
+    window.scrollTo({top:t.getBoundingClientRect().top+scrollY-64,behavior:'smooth'});
+  });
+});
+/* Reveal */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.08,rootMargin:'0px 0px -28px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
